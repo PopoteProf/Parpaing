@@ -8356,7 +8356,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1853507226}
   - component: {fileID: 1853507225}
-  - component: {fileID: 1853507227}
   m_Layer: 0
   m_Name: InputManager
   m_TagString: Untagged
@@ -8428,25 +8427,6 @@ Transform:
   - {fileID: 919214055}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1853507227
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1853507224}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 06dc0a9ef8e14a83938a24f036852128, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerSpawner
-  _spawnPoints:
-  - {fileID: 756366869}
-  - {fileID: 1636795781}
-  - {fileID: 1825548850}
-  - {fileID: 919214055}
-  _targetGroup: {fileID: 723579172}
-  _radius: 3
 --- !u!1 &1877034232
 GameObject:
   m_ObjectHideFlags: 0

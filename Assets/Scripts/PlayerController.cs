@@ -102,11 +102,6 @@ public class PlayerController : MonoBehaviour
 
     private void Die(AttackData attackData) {
 
-        if (GameManager.Instance != null) {
-            KillLog log = new KillLog(attackData.AttackerId, _playerId, GameManager.Instance.GameTime);
-            print(" Log add with killId =>"+log.KillerId+ " VictimeId=> "+ log.VictimeId+ " Time=> "+ log.KillTime);
-            StaticData.AddKillLog(log);
-        }
         OnPlayerDeath?.Invoke(this, this);
         if (_deathImpulse != null) {_deathImpulse.GenerateImpulse();}
         if( _prfPFDeathEffect != null) { Instantiate( _prfPFDeathEffect, transform.position, Quaternion.identity); }
