@@ -28,6 +28,7 @@ public class UILobbyPlayerPanel : MonoBehaviour
     [SerializeField] private Button _bpReady;
     [SerializeField] private GameObject _panelReady;
     
+    public InputSystemUIInputModule InputSystemUIInputModule=> _inputSystemUIInputModule;
     private InputSystemUIInputModule _inputSystemUIInputModule;
     private MultiplayerEventSystem _multiplayerEventSystem;
 
@@ -35,9 +36,8 @@ public class UILobbyPlayerPanel : MonoBehaviour
     private bool _isReady;
     
 
-    public void SetupPanel(ParpaingPlayer player) {
-        player.SetupMultiplayerPanel(_inputSystemUIInputModule);
-        _txtPlayerId.text = "Player " + (player.PlayerId+1).ToString();
+    public void SetupPanel(int playerid) {
+        _txtPlayerId.text = "Player " + (playerid+1).ToString();
     }
 
     public void UnReady() {

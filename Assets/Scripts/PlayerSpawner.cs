@@ -6,7 +6,7 @@ public class PlayerSpawner : MonoBehaviour
 {
     [SerializeField] private Transform[] _spawnPoints;
     [SerializeField] private CinemachineTargetGroup _targetGroup;
-    [SerializeField] private float _radius;
+    [SerializeField] private float _radius=3;
 
     public void OnPlayerJoined(PlayerInput input) {
         input.transform.position = GetSpawnPoint().position;   

@@ -2,13 +2,17 @@
 
 public static class StaticData
 {
+    public static Dictionary<int, ParpaingPlayer> Player => _players;
+    private static Dictionary<int, ParpaingPlayer> _players = new  Dictionary<int, ParpaingPlayer>();
+    
+    
     public const float RESPAWNTIME = 3;
     public const float BATTLETIME = 30;
     
-    public static Dictionary<int, ParpaingPlayer> Player => _players;
+    
     public static List<KillLog> KillLogs => _killLogs;
     
-    private static Dictionary<int, ParpaingPlayer> _players = new  Dictionary<int, ParpaingPlayer>();
+    
     private static List<KillLog> _killLogs = new List<KillLog>();
     
     public static void AddPlayer(ParpaingPlayer player) => _players.Add(player.PlayerId,player);

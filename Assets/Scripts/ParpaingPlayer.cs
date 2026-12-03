@@ -1,6 +1,3 @@
-using System;
-using JetBrains.Annotations;
-using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.UI;
@@ -13,7 +10,6 @@ public class ParpaingPlayer : MonoBehaviour {
     [SerializeField] private PlayerController _playerController;
     [SerializeField] private UIPlayerHealth _uiPlayerHealth;
     [Space(15)] 
-    [SerializeField] private int _playerIndex;
     [SerializeField] private string _playerName;
     [SerializeField] private Color _playerColor;
     [SerializeField] private bool _isReady;
@@ -37,30 +33,27 @@ public class ParpaingPlayer : MonoBehaviour {
     void Start() {
         DontDestroyOnLoad(gameObject);
         StaticData.AddPlayer(this);
-        _playerIndex = PlayerId;
         if (UILobbyManager.instance!=null) {
-            SetupLobbyPlayerPanel();
+            _uiLobbyPlayerPanel =UILobbyManager.instance.AddPlayer(this);
+            _uiLobbyPlayerPanel.OnPlayerChangeName += UiLobbyPlayerPanelOnOnPlayerChangeName;
+            _uiLobbyPlayerPanel.OnPlayerChangeColor += UiLobbyPlayerPanelOnOnPlayerChangeColor;
+            _uiLobbyPlayerPanel.OnPlayerChangeReady += UiLobbyPlayerPanelOnOnPlayerChangeReady;
+            _uiLobbyPlayerPanel.SelectRandomSetting();
+            _playerInput.uiInputModule = _uiLobbyPlayerPanel.InputSystemUIInputModule;
+            _gameStat = GameStat.Lobby;
         }
     }
 
-    public void ChangeGameStat(GameStat newStat) => _gameStat = newStat;
     private void UiLobbyPlayerPanelOnOnPlayerChangeReady(object sender, bool e)=> _isReady = e;
     private void UiLobbyPlayerPanelOnOnPlayerChangeColor(object sender, Color e)=> _playerColor = e;
     private void UiLobbyPlayerPanelOnOnPlayerChangeName(object sender, string e)=> _playerName = e;
+    public void ChangeGameStat(GameStat newStat) => _gameStat = newStat;
 
 
     public void SetupLobbyPlayerPanel() {
-        _uiLobbyPlayerPanel =UILobbyManager.instance.AddPlayer(this);
-        _uiLobbyPlayerPanel.OnPlayerChangeName += UiLobbyPlayerPanelOnOnPlayerChangeName;
-        _uiLobbyPlayerPanel.OnPlayerChangeColor += UiLobbyPlayerPanelOnOnPlayerChangeColor;
-        _uiLobbyPlayerPanel.OnPlayerChangeReady += UiLobbyPlayerPanelOnOnPlayerChangeReady;
-        _uiLobbyPlayerPanel.SelectRandomSetting();
-        _gameStat = GameStat.Lobby;
+        
     }
-    public void SetupMultiplayerPanel(InputSystemUIInputModule inputSystem) {
-        _playerInput.uiInputModule = inputSystem;
-    }
-    public void SetupBattlePlayer(PlayerController playerController, UIPlayerHealth uiPlayerHealth) {
+   public void SetupBattlePlayer(PlayerController playerController, UIPlayerHealth uiPlayerHealth) {
         _playerController = playerController;
         _uiPlayerHealth = uiPlayerHealth;
         SetUpPlayerController();
@@ -115,7 +108,7 @@ public class ParpaingPlayer : MonoBehaviour {
     }
 
     private void SetUpPlayerController() {
-        _playerController.SetPlayerId(_playerIndex);
+        _playerController.SetPlayerId(PlayerId);
         _playerController.SetColor(_playerColor);
         _uiPlayerHealth.SetupPanel(_playerColor, _playerName, _playerController);
         _playerController.OnPlayerDeath+= PlayerControllerOnOnPlayerDeath;
